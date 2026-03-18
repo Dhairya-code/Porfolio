@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Lightbulb, TrendingUp, Code, Users } from 'lucide-react';
+import { Lightbulb, Code, Trophy } from 'lucide-react';
 
 interface Initiative {
   icon: typeof Lightbulb;
@@ -15,32 +15,25 @@ interface Initiative {
 export function Experience(): JSX.Element {
   const initiatives: Initiative[] = [
     {
+      icon: Trophy,
+      title: 'Innovate Bharat Hackathon 2026',
+      subtitle: 'Team JustShip · Sharda University, April 2026',
+      description: 'Built ZenithFeed — an AI-powered news aggregator with fake news detection using Groq LLaMA3. Represented team as developer, handled API integration and deployment on Vercel.',
+      tags: ['Hackathon', 'AI', 'TypeScript', 'Groq', 'Vercel'],
+    },
+    {
       icon: Lightbulb,
       title: 'Mind Fuel',
-      subtitle: 'Personal Brand & Content Initiative',
-      description: 'Building a personal brand focused on sharing knowledge about technology, coding practices, and software development insights. Creating content to help aspiring developers learn and grow.',
-      tags: ['Content Creation', 'Tech Education', 'Community Building'],
+      subtitle: 'Faceless Content Brand · YouTube & Instagram',
+      description: 'Founded and run a faceless self-improvement and tech content brand. Manage all content strategy, scripting, and affiliate marketing independently without appearing on camera.',
+      tags: ['Content Creation', 'Affiliate Marketing', 'Personal Brand'],
     },
     {
       icon: Code,
-      title: 'Self-Learning Projects',
-      subtitle: 'Continuous Skill Development',
-      description: 'Regularly working on personal projects to explore new technologies, frameworks, and programming paradigms. Each project serves as a learning opportunity and portfolio addition.',
-      tags: ['Full-Stack', 'AI/ML', 'Web Development'],
-    },
-    {
-      icon: TrendingUp,
-      title: 'Affiliate Marketing',
-      subtitle: 'Digital Marketing & Analytics',
-      description: 'Exploring digital marketing strategies and analytics through affiliate marketing initiatives. Gaining insights into user behavior, conversion optimization, and online business models.',
-      tags: ['Marketing', 'Analytics', 'Strategy'],
-    },
-    {
-      icon: Users,
-      title: 'Open Source Contributions',
-      subtitle: 'Community Involvement',
-      description: 'Contributing to open source projects and collaborating with developers worldwide. Learning best practices in code review, documentation, and collaborative development.',
-      tags: ['Open Source', 'Collaboration', 'GitHub'],
+      title: 'Freelance Automation',
+      subtitle: 'Fiverr · Self-employed',
+      description: 'Built and delivered automation tools including a Resume Formatter using Make.com and OpenAI GPT. Offered as a real service to clients on Fiverr.',
+      tags: ['Make.com', 'OpenAI API', 'Automation', 'Fiverr'],
     },
   ];
 
@@ -52,7 +45,7 @@ export function Experience(): JSX.Element {
             Experience & <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Initiatives</span>
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-            Beyond academics: Building, learning, and creating value
+            Beyond academics — real work, real output
           </p>
         </div>
 
@@ -79,12 +72,11 @@ export function Experience(): JSX.Element {
                     </div>
                   </div>
                 </CardHeader>
-                
+
                 <CardContent className="space-y-4">
                   <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
                     {initiative.description}
                   </p>
-                  
                   <div className="flex flex-wrap gap-2">
                     {initiative.tags.map((tag, tagIndex) => (
                       <Badge
@@ -108,8 +100,8 @@ export function Experience(): JSX.Element {
               Open to Opportunities
             </h3>
             <p className="text-gray-700 dark:text-gray-300">
-              Looking for internships and collaborative projects in software development, AI/ML, 
-              and web technologies. Eager to contribute to innovative teams and learn from experienced professionals.
+              Looking for internships and entry-level roles in software development, AI tools, and web technologies.
+              Available for remote or on-site work in India.
             </p>
           </CardContent>
         </Card>

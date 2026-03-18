@@ -13,29 +13,22 @@ export function Skills(): JSX.Element {
   const skillCategories: SkillCategory[] = [
     {
       title: 'Programming Languages',
-      skills: ['C', 'C++', 'Python', 'JavaScript', 'HTML', 'CSS'],
+      skills: ['Java', 'Python', 'C', 'JavaScript', 'TypeScript', 'HTML', 'CSS'],
       color: 'blue',
     },
     {
-      title: 'Frameworks & Libraries',
-      skills: ['React', 'Node.js', 'Express.js', 'Next.js'],
+      title: 'AI & Automation',
+      skills: ['OpenAI GPT', 'Groq LLaMA3', 'GNews API', 'Make.com', 'Prompt Engineering', 'Vibe Coding'],
       color: 'purple',
     },
     {
-      title: 'Tools & Technologies',
-      skills: ['Git', 'GitHub', 'VS Code', 'AI Tools', 'Postman'],
+      title: 'Tools & Platforms',
+      skills: ['GitHub', 'VS Code', 'Vercel', 'Oracle DB', 'JSP', 'Servlets'],
       color: 'pink',
     },
     {
-      title: 'Core Competencies',
-      skills: [
-        'Data Structures & Algorithms',
-        'Database Management',
-        'AI & ML Foundations',
-        'Web Development',
-        'Problem Solving',
-        'API Development',
-      ],
+      title: 'Other Skills',
+      skills: ['MS Office', 'English Communication', 'Content Strategy', 'Affiliate Marketing', 'Fast Learning'],
       color: 'green',
     },
   ];
@@ -70,7 +63,7 @@ export function Skills(): JSX.Element {
             Technical <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Skills</span>
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-            A diverse toolkit for building modern applications
+            What I actually know and use
           </p>
         </div>
 
@@ -105,12 +98,11 @@ export function Skills(): JSX.Element {
           })}
         </div>
 
-        {/* Additional Skills Info */}
         <Card className="mt-8 border-2 border-dashed border-gray-300 dark:border-gray-700">
           <CardContent className="p-8 text-center">
             <p className="text-gray-700 dark:text-gray-300 text-lg">
-              <span className="font-semibold">Always Learning:</span> Currently exploring advanced AI/ML techniques, 
-              cloud technologies, and full-stack development best practices.
+              <span className="font-semibold">Always Learning:</span> Currently studying DSA in C++,
+              exploring full-stack development, and preparing for MAANG interviews.
             </p>
           </CardContent>
         </Card>

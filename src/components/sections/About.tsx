@@ -8,22 +8,22 @@ export function About(): JSX.Element {
     {
       icon: Code2,
       title: 'Technical Skills',
-      description: 'Proficient in multiple programming languages and modern development frameworks',
+      description: 'Java, Python, JavaScript, HTML & CSS — building real apps, not just theory',
     },
     {
       icon: Brain,
       title: 'AI Enthusiast',
-      description: 'Passionate about artificial intelligence and machine learning applications',
+      description: 'Comfortable working with AI tools, APIs, and AI-assisted development (vibe coding)',
     },
     {
       icon: Rocket,
       title: 'Project-Focused',
-      description: 'Hands-on experience building real-world applications and solving practical problems',
+      description: 'Built a live hackathon app, a banking system, an expense tracker, and more',
     },
     {
       icon: Target,
-      title: 'Continuous Learning',
-      description: 'Committed to staying updated with latest technologies and industry trends',
+      title: 'Fast Learner',
+      description: 'Self-taught most of my stack — pick up new tools and technologies quickly',
     },
   ];
 
@@ -35,7 +35,7 @@ export function About(): JSX.Element {
             About <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Me</span>
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-            Dedicated to building innovative solutions through code
+            Building, learning, and shipping real projects
           </p>
         </div>
 
@@ -44,28 +44,27 @@ export function About(): JSX.Element {
             <CardContent className="p-8">
               <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Who I Am</h3>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                I'm a B.Tech Computer Science and Engineering student with a strong foundation in programming 
-                and a passion for creating innovative technological solutions. My journey began with a Diploma 
-                in CSE, where I developed a solid understanding of fundamental computing concepts.
+                I'm a B.Tech CSE student (Lateral Entry, 2nd year) at Shri Ram Group of Colleges, Muzaffarnagar.
+                I started with a Diploma in CSE and jumped straight into building real projects — a live AI news app,
+                a full-stack banking system, and automation tools.
               </p>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                I thrive on challenging projects that push the boundaries of what's possible with code, 
-                particularly in areas like AI, web development, and data structures & algorithms.
+                I'm fluent in English — confident in speaking, writing, and professional communication.
+                I work well independently and pick up new skills fast without needing hand-holding.
               </p>
             </CardContent>
           </Card>
 
           <Card className="border-2 hover:border-purple-500 transition-colors duration-300">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">What Drives Me</h3>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">What I Do</h3>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                My approach to software development is centered around continuous learning and practical 
-                application. I believe in building projects that solve real-world problems and create 
-                meaningful impact.
+                I build apps using Java, Python, JavaScript, and TypeScript. I'm comfortable with AI tools,
+                online platforms, and AI-assisted development. I use tools like GitHub, Vercel, and VS Code daily.
               </p>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                Whether it's developing web applications, exploring AI implementations, or optimizing 
-                algorithms, I'm always eager to take on new challenges and expand my technical expertise.
+                Outside of coding, I run Mind Fuel — a faceless content brand on YouTube and Instagram
+                focused on self-improvement and tech. I manage everything from content strategy to affiliate marketing.
               </p>
             </CardContent>
           </Card>

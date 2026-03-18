@@ -17,42 +17,26 @@ interface Project {
 export function Projects(): JSX.Element {
   const projects: Project[] = [
     {
-      title: 'AI-Powered Web Application',
-      description: 'A full-stack web application integrating AI capabilities for intelligent data processing and user recommendations. Features include user authentication, real-time updates, and responsive design.',
-      techStack: ['React', 'Node.js', 'Python', 'AI/ML'],
-      githubUrl: '#',
-      liveUrl: '#',
-      image: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&h=400&fit=crop',
+      title: 'ZenithFeed – AI News Aggregator',
+      description: 'AI-powered news app that fetches real-time news and detects fake/misleading articles using Groq LLaMA3 model. Built for Innovate Bharat Hackathon 2026 (Team JustShip, Sharda University). Live on Vercel.',
+      techStack: ['TypeScript', 'GNews API', 'Groq LLaMA3', 'Vercel'],
+      githubUrl: 'https://github.com/Dhairya-code/zenithfeed',
+      liveUrl: 'https://zenithfeed.vercel.app',
+      image: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=400&fit=crop',
     },
     {
-      title: 'Data Structures Visualizer',
-      description: 'Interactive web tool for visualizing common data structures and algorithms. Helps students understand complex concepts through animated representations and step-by-step execution.',
-      techStack: ['JavaScript', 'React', 'CSS', 'Algorithms'],
-      githubUrl: '#',
-      liveUrl: '#',
-      image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=800&h=400&fit=crop',
+      title: 'Online Banking System',
+      description: 'Secure full-stack banking application with account management, fund transfers, transaction history, and an admin control panel. Built with Java, JSP, Servlets, and Oracle Database.',
+      techStack: ['Java', 'JSP', 'Servlets', 'Oracle DB'],
+      githubUrl: 'https://github.com/Dhairya-code/Online-Banking-System',
+      image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&h=400&fit=crop',
     },
     {
-      title: 'Portfolio & Blog Platform',
-      description: 'A modern CMS-based platform for creators to showcase their work and share insights. Features markdown support, SEO optimization, and a clean, minimalist design.',
-      techStack: ['Next.js', 'React', 'CSS', 'CMS'],
-      githubUrl: '#',
-      image: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&h=400&fit=crop',
-    },
-    {
-      title: 'Smart Task Manager',
-      description: 'A productivity application with AI-assisted task prioritization, deadline tracking, and collaboration features. Helps teams stay organized and efficient.',
-      techStack: ['React', 'Node.js', 'Database', 'AI'],
-      githubUrl: '#',
-      liveUrl: '#',
-      image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&h=400&fit=crop',
-    },
-    {
-      title: 'E-Commerce Platform',
-      description: 'Full-featured online store with product management, shopping cart, payment integration, and order tracking. Built with scalability and security in mind.',
-      techStack: ['React', 'Node.js', 'Database', 'Payment API'],
-      githubUrl: '#',
-      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=400&fit=crop',
+      title: 'Expense Tracker',
+      description: 'Web-based personal finance tracker to log and monitor daily expenses with a clean and interactive UI. Built with vanilla JavaScript.',
+      techStack: ['JavaScript', 'HTML', 'CSS'],
+      githubUrl: 'https://github.com/Dhairya-code/Expense_Tracker',
+      image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=400&fit=crop',
     },
   ];
 
@@ -64,7 +48,7 @@ export function Projects(): JSX.Element {
             Featured <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Projects</span>
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-            A showcase of my recent work and experiments
+            Real projects I built — not templates, not tutorials
           </p>
         </div>
 
@@ -82,18 +66,18 @@ export function Projects(): JSX.Element {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
-              
+
               <CardHeader>
                 <CardTitle className="text-xl font-bold text-gray-900 dark:text-white">
                   {project.title}
                 </CardTitle>
               </CardHeader>
-              
+
               <CardContent className="space-y-4">
                 <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
                   {project.description}
                 </p>
-                
+
                 <div className="flex flex-wrap gap-2">
                   {project.techStack.map((tech, techIndex) => (
                     <Badge
@@ -105,7 +89,7 @@ export function Projects(): JSX.Element {
                     </Badge>
                   ))}
                 </div>
-                
+
                 <div className="flex gap-2 pt-2">
                   <Button
                     variant="outline"
@@ -134,12 +118,12 @@ export function Projects(): JSX.Element {
 
         <div className="text-center mt-12">
           <p className="text-gray-600 dark:text-gray-400 mb-4">
-            More projects available on my GitHub profile
+            More projects on my GitHub
           </p>
           <Button
             variant="outline"
             size="lg"
-            onClick={() => window.open('#', '_blank')}
+            onClick={() => window.open('https://github.com/Dhairya-code', '_blank')}
             className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/30"
           >
             <Github className="h-5 w-5 mr-2" />
