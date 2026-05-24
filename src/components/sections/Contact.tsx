@@ -75,7 +75,7 @@ export function Contact(): JSX.Element {
       icon: Linkedin,
       label: 'LinkedIn',
       value: 'Dhairya Verma',
-      href: 'https://www.linkedin.com/in/dhairya-v-000b44395',
+      href: 'https://www.linkedin.com/in/dhairya-verma-7664993ba/',
       color: 'text-blue-600 dark:text-blue-400',
     },
     {
