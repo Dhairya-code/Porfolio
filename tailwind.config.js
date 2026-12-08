@@ -5,33 +5,21 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Space Grotesk"', 'Poppins', 'system-ui', 'sans-serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Syne"', 'system-ui', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      colors: {
+        void: '#050508',
+        glass: 'rgba(15, 18, 28, 0.65)',
+        cyanGlow: '#22D3EE',
+        indigoGlow: '#818CF8',
       },
       boxShadow: {
-        glass: '0 20px 45px rgba(15, 23, 42, 0.15)',
-      },
-      backdropBlur: {
-        glass: '28px',
-      },
-      keyframes: {
-        blob: {
-          '0%': { transform: 'translate(0px, 0px) scale(1)' },
-          '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-          '66%': { transform: 'translate(-30px, 20px) scale(0.9)' },
-          '100%': { transform: 'translate(0px, 0px) scale(1)' },
-        },
-        'fade-in': {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-      },
-      animation: {
-        blob: 'blob 18s infinite',
-        'fade-in': 'fade-in 1.2s ease forwards',
+        'glass-dark': '0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
+        'glow-cyan': '0 0 35px rgba(34, 211, 238, 0.22)',
       },
     },
   },
   plugins: [],
 };
-

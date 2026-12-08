@@ -2,12 +2,10 @@ import * as React from 'react';
 
 declare global {
   namespace JSX {
-    // Map JSX.Element to React's element type
-    type Element = React.ReactElement<any, any>;
+    type Element = React.ReactElement<unknown, string | React.JSXElementConstructor<unknown>>;
 
-    // Allow any intrinsic elements (keeps existing JSX typing flexible)
     interface IntrinsicElements {
-      [elemName: string]: any;
+      [elemName: string]: Record<string, unknown>;
     }
   }
 }

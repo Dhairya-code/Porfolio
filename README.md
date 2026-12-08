@@ -1,73 +1,71 @@
-# React + TypeScript + Vite
+# Dhairya Verma — Responsive Portfolio Website (React + API Integration)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A redesigned, responsive developer portfolio built with **React 19, TypeScript, Vite, Tailwind CSS, Framer Motion, and Axios**, featuring a scroll-scrubbed portrait stage, live GitHub REST API synchronization, validated contact submission, and automated Vitest tests.
 
-Currently, two official plugins are available:
+## Key Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Scroll-Driven Portrait Stage (`src/components/sections/HeroAboutStage.tsx`)**:
+  - Uses `framer-motion` (`useScroll`, `useTransform`, `useSpring`, `useReducedMotion`) to scrub the portrait frame across the **Hero → About** scroll corridor (`scale`, `y`, `rotate`, inner image parallax, and live scroll progress indicator).
+  - Supports drop-in local portrait replacement at `public/profile.jpg`, falling back automatically to the live GitHub avatar (`https://github.com/Dhairya-code.png`) and an inline SVG fallback if offline.
+  - Respects `prefers-reduced-motion` and adapts to stacked scroll motion on mobile viewports (`< 1024px`).
+- **Live GitHub API Integration (`src/services/githubApi.ts`)**:
+  - Fetches profile stats (`public_repos`, `followers`, `avatar_url`) and non-fork repositories via `axios` from `https://api.github.com/users/Dhairya-code`.
+  - Merges live repository metrics (stars, forks, primary language) with curated project highlights (`ZenithFeed`, `Online Banking System`, and TEN Internship Day 1–3 projects).
+  - Includes loading skeletons, search & language/featured tabs, URL protocol validation (`isSafeHttpUrl`), and graceful fallback recovery on network or rate-limit errors.
+- **Validated Contact Form API (`src/services/contactApi.ts`)**:
+  - Performs client-side input validation (`name`, `email`, `subject`, `message` bounds and formatting) with inline field errors and accessible `role="status"` / `role="alert"` banners.
+- **Responsive & Touch-Aware Design (`src/index.css`)**:
+  - Dual Light/Dark mode toggle with `localStorage` persistence, `44×44px` `.touch-target` controls, pointer-gated card hover transitions (`@media (hover: hover) and (pointer: fine)`), and top scroll-progress indicator.
 
-## React Compiler
+## Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+Portfolio/
+├── index.html
+├── package.json
+├── vitest.config.ts
+├── tailwind.config.js
+├── public/
+│   ├── profile.jpg          # (Optional) Drop your personal portrait photo here
+│   └── vite.svg
+└── src/
+    ├── App.tsx
+    ├── index.css
+    ├── services/
+    │   ├── githubApi.ts     # GitHub REST API client, input checks, merge & filter logic
+    │   └── contactApi.ts    # Contact form validation & submission
+    ├── components/
+    │   ├── layout/
+    │   │   ├── Header.tsx   # Scroll progress bar, nav links, theme & mobile drawer toggle
+    │   │   └── Footer.tsx
+    │   └── sections/
+    │       ├── HeroAboutStage.tsx
+    │       ├── Skills.tsx
+    │       ├── Projects.tsx
+    │       ├── Education.tsx
+    │       ├── Experience.tsx
+    │       └── Contact.tsx
+    └── __tests__/
+        ├── githubApi.test.ts
+        ├── contactApi.test.ts
+        └── portfolio.test.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+npm install
+npm run dev       # Start local Vite dev server
+npm run test      # Run Vitest unit & component suite (vitest run)
+npm run lint      # Run ESLint across TypeScript/React files
+npm run build     # Type-check (tsc -b) and build production bundle (dist/)
+npm run preview   # Preview production bundle locally
 ```
+
+## Replacing Your Portrait Photo
+
+To use a custom portrait photo instead of your GitHub avatar, place your image at:
+
+`public/profile.jpg`
+
+No code edits are required — the app automatically prioritizes `/profile.jpg`.

@@ -1,111 +1,60 @@
-'use client';
+import type { JSX } from 'react';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-
-interface SkillCategory {
-  title: string;
-  skills: string[];
-  color: string;
-}
+const SKILL_CATEGORIES = [
+  {
+    index: '01',
+    title: 'Frontend & Motion',
+    skills: ['React 19', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Framer Motion', 'HTML5 / CSS3'],
+  },
+  {
+    index: '02',
+    title: 'Backend & Databases',
+    skills: ['Java', 'Python', 'C', 'JSP / Servlets', 'Oracle DB', 'REST APIs'],
+  },
+  {
+    index: '03',
+    title: 'AI & Automation',
+    skills: ['Groq LLaMA3', 'OpenAI API', 'GNews API', 'Make.com', 'Prompt Engineering'],
+  },
+  {
+    index: '04',
+    title: 'Tooling & Testing',
+    skills: ['Vite', 'Vitest', 'ESLint', 'Git & GitHub', 'Vercel', 'Responsive Audits'],
+  },
+] as const;
 
 export function Skills(): JSX.Element {
-  const skillCategories: SkillCategory[] = [
-    {
-      title: 'Programming Languages',
-      skills: ['Java', 'Python', 'C', 'JavaScript', 'TypeScript', 'HTML', 'CSS'],
-      color: 'blue',
-    },
-    {
-      title: 'AI & Automation',
-      skills: ['OpenAI GPT', 'Groq LLaMA3', 'GNews API', 'Make.com', 'Prompt Engineering', 'Vibe Coding'],
-      color: 'purple',
-    },
-    {
-      title: 'Tools & Platforms',
-      skills: ['GitHub', 'VS Code', 'Vercel', 'Oracle DB', 'JSP', 'Servlets'],
-      color: 'pink',
-    },
-    {
-      title: 'Other Skills',
-      skills: ['MS Office', 'English Communication', 'Content Strategy', 'Affiliate Marketing', 'Fast Learning'],
-      color: 'green',
-    },
-  ];
-
-  const getColorClasses = (color: string): { border: string; badge: string } => {
-    const colors: Record<string, { border: string; badge: string }> = {
-      blue: {
-        border: 'hover:border-blue-500',
-        badge: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
-      },
-      purple: {
-        border: 'hover:border-purple-500',
-        badge: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
-      },
-      pink: {
-        border: 'hover:border-pink-500',
-        badge: 'bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300',
-      },
-      green: {
-        border: 'hover:border-green-500',
-        badge: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
-      },
-    };
-    return colors[color] || colors['blue'];
-  };
-
   return (
-    <section id="skills" className="py-20 px-4">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Technical <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Skills</span>
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-            What I actually know and use
+    <section id="skills" className="scroll-mt-28 py-20 px-4 sm:px-6 border-b border-slate-200 dark:border-white/10">
+      <div className="container mx-auto max-w-6xl space-y-10">
+        <div className="space-y-2">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-cyan-600 dark:text-cyan-400">
+            04 // Technical Stack
           </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold">Core Capabilities</h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {skillCategories.map((category, index) => {
-            const colorClasses = getColorClasses(category.color);
-            return (
-              <Card
-                key={index}
-                className={`border-2 ${colorClasses.border} transition-all duration-300 hover:shadow-lg`}
-              >
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold text-gray-900 dark:text-white">
-                    {category.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
-                    {category.skills.map((skill, skillIndex) => (
-                      <Badge
-                        key={skillIndex}
-                        variant="secondary"
-                        className={`${colorClasses.badge} px-3 py-1 text-sm font-medium`}
-                      >
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {SKILL_CATEGORIES.map((category) => (
+            <article key={category.title} className="glass-panel glass-interactive p-6 space-y-4">
+              <div className="flex items-center justify-between font-mono text-xs">
+                <span className="text-cyan-600 dark:text-cyan-300">{category.index}</span>
+                <span className="text-slate-500 dark:text-slate-400">{category.skills.length} skills</span>
+              </div>
+              <h3 className="font-display text-lg font-bold">{category.title}</h3>
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/5 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
-
-        <Card className="mt-8 border-2 border-dashed border-gray-300 dark:border-gray-700">
-          <CardContent className="p-8 text-center">
-            <p className="text-gray-700 dark:text-gray-300 text-lg">
-              <span className="font-semibold">Always Learning:</span> Currently studying DSA in C++,
-              exploring full-stack development, and preparing for MAANG interviews.
-            </p>
-          </CardContent>
-        </Card>
       </div>
     </section>
   );
